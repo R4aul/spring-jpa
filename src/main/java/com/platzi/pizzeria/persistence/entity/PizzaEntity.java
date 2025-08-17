@@ -29,5 +29,8 @@ public class PizzaEntity{
     private Boolean vegetarian;
 
     @Column(nullable = false)
+    private Boolean vegan;
+
+    @Column(nullable = false)
     private Boolean available;
 }
