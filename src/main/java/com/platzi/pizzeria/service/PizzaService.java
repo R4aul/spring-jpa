@@ -1,10 +1,11 @@
 package com.platzi.pizzeria.service;
 
 import com.platzi.pizzeria.persistence.entity.PizzaEntity;
+import com.platzi.pizzeria.persistence.repository.PizzaPagShortRepository;
 import com.platzi.pizzeria.persistence.repository.PizzaRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.BeanPropertyRowMapper;
-import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,13 +13,16 @@ import java.util.List;
 @Service
 public class PizzaService {
     private final PizzaRepository pizzaRepository;
+    private final PizzaPagShortRepository pizzaPagShortRepository;
 
-    public PizzaService(PizzaRepository pizzaRepository) {
+    public PizzaService(PizzaRepository pizzaRepository, PizzaPagShortRepository pizzaPagShortRepository) {
         this.pizzaRepository = pizzaRepository;
+        this.pizzaPagShortRepository = pizzaPagShortRepository;
     }
 
-    public List<PizzaEntity> getAll(){
-        return this.pizzaRepository.findAll();
+    public Page<PizzaEntity> getAll(int page , int elements){
+        Pageable pageRequest = PageRequest.of(page, elements);
+        return this.pizzaPagShortRepository.findAll(pageRequest);
     }
 
     public List<PizzaEntity> getAvailable(){

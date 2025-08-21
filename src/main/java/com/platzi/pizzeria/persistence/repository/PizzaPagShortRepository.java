@@ -1,0 +1,7 @@
+package com.platzi.pizzeria.persistence.repository;
+
+import com.platzi.pizzeria.persistence.entity.PizzaEntity;
+import org.springframework.data.repository.ListPagingAndSortingRepository;
+
+public interface PizzaPagShortRepository extends ListPagingAndSortingRepository<PizzaEntity, Integer> {
+}
