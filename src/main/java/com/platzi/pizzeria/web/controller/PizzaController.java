@@ -2,6 +2,7 @@ package com.platzi.pizzeria.web.controller;
 
 import com.platzi.pizzeria.persistence.entity.PizzaEntity;
 import com.platzi.pizzeria.service.PizzaService;
+import com.platzi.pizzeria.service.dto.UpdatePizzaPriceDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -70,6 +71,17 @@ public class PizzaController {
         if (pizza.getIdPizza() != null || this.pizzaService.exists(pizza.getIdPizza()))
         {
             return ResponseEntity.ok(this.pizzaService.save(pizza));
+        }
+        return ResponseEntity.badRequest().build();
+    }
+
+    @PutMapping("/price")
+    public ResponseEntity<Void> updatePrice(@RequestBody UpdatePizzaPriceDTO pizzaPriceDTO){
+        if (this.pizzaService.exists(pizzaPriceDTO.getPizzaId()))
+        {
+            this.pizzaService.updatePrice(pizzaPriceDTO);
+            return ResponseEntity.ok().build();
+
         }
         return ResponseEntity.badRequest().build();
     }

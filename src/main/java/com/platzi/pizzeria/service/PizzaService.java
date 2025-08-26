@@ -3,11 +3,13 @@ package com.platzi.pizzeria.service;
 import com.platzi.pizzeria.persistence.entity.PizzaEntity;
 import com.platzi.pizzeria.persistence.repository.PizzaPagShortRepository;
 import com.platzi.pizzeria.persistence.repository.PizzaRepository;
+import com.platzi.pizzeria.service.dto.UpdatePizzaPriceDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -62,5 +64,10 @@ public class PizzaService {
 
     public void delete(int idPizza){
         this.pizzaRepository.deleteById(idPizza);
+    }
+
+    @Transactional
+    public void updatePrice(UpdatePizzaPriceDTO updatePriceDTO){
+        this.pizzaRepository.updatePrice(updatePriceDTO);
     }
 }
