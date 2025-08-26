@@ -1,5 +1,6 @@
 package com.platzi.pizzeria.service;
 
+import com.platzi.pizzeria.persistence.entity.CustomerEntity;
 import com.platzi.pizzeria.persistence.entity.OrderEntity;
 import com.platzi.pizzeria.persistence.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,5 +37,9 @@ public class OrderService {
     public List<OrderEntity> getOutsideOrders(){
         List<String> methods = Arrays.asList(DELIVERY, CARRYOUT);
         return this.orderRepository.findAllByMethodIn(methods);
+    }
+
+    public List<OrderEntity> getCustomerOrders(String idCustomer){
+        return this.orderRepository.findCustomerOrders(idCustomer);
     }
 }
