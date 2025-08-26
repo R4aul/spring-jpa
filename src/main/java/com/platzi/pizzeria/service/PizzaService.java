@@ -4,6 +4,7 @@ import com.platzi.pizzeria.persistence.entity.PizzaEntity;
 import com.platzi.pizzeria.persistence.repository.PizzaPagShortRepository;
 import com.platzi.pizzeria.persistence.repository.PizzaRepository;
 import com.platzi.pizzeria.service.dto.UpdatePizzaPriceDTO;
+import com.platzi.pizzeria.service.exception.EmailApiException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -66,8 +67,13 @@ public class PizzaService {
         this.pizzaRepository.deleteById(idPizza);
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = EmailApiException.class)
     public void updatePrice(UpdatePizzaPriceDTO updatePriceDTO){
         this.pizzaRepository.updatePrice(updatePriceDTO);
+        this.sendEmail();
+    }
+
+    private void sendEmail(){
+        throw new EmailApiException();
     }
 }
