@@ -1,5 +1,6 @@
-package com.platzi.pizzeria.persistence.entity;
+package com.platzi.pizzeria.persistence.audit;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import org.springframework.data.annotation.CreatedDate;
@@ -12,10 +13,12 @@ public class AuditableEntity {
 
     @Column(name = "created_date")
     @CreatedDate
+    @JsonIgnore
     private LocalDateTime createdDate;
 
     @Column(name = "modified_date")
     @LastModifiedDate
+    @JsonIgnore
     private LocalDateTime modifiedDate;
 
     public LocalDateTime getCreatedDate() {
